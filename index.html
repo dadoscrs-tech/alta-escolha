@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alta Escolha — Reflexões que Transformam</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ===== RESET & BASE ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    
+    body {
+      font-family: 'Lato', sans-serif;
+      background: linear-gradient(180deg, #FDFBF7 0%, #F5EDE0 50%, #EAD9BB 100%);
+      color: #1A2744;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    
+    a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+    
+    /* ===== UTILITÁRIOS ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    
+    .section {
+      padding: 5rem 0;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+      margin: 4rem auto;
+      max-width: 60%;
+      border: none;
+    }
+
+    .secao-titulo {
+      text-align: center;
+      font-size: 2.4rem;
+      color: #1A2744;
+      margin-bottom: 0.5rem;
+    }
+
+    .secao-subtitulo {
+      text-align: center;
+      color: #616E88;
+      font-size: 1.1rem;
+      margin-bottom: 3rem;
+      font-style: italic;
+    }
+    
+    /* ===== HEADER ===== */
+    header {
+      background: linear-gradient(135deg, #0F1B33, #1A2744);
+      position: relative;
+      padding: 2rem 0;
+      z-index: 1000;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .header-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    
+    .logo {
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      color: #C9A84C;
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+    }
+    
+    .slogan {
+      color: #E2E8F0;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 300;
+      max-width: 600px;
+      letter-spacing: 0.5px;
+    }
+    
+    /* Navigation */
+    nav { margin-top: 2rem; }
+    
+    .nav-list {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      justify-content: center;
+    }
+    
+    .nav-link {
+      color: #E2E8F0;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 0.5rem 0;
+      position: relative;
+      cursor: pointer;
+    }
+    
+    .nav-link:hover,
+    .nav-link.active {
+      color: #C9A84C;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #C9A84C;
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after { width: 100%; }
+    
+    /* ===== COMPARAÇÕES & VOTAÇÃO ===== */
+    .comparisons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+    
+    .comparison-card {
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 20px;
+      padding: 2.2rem;
+      box-shadow: 0 10px 35px rgba(26, 39, 68, 0.05);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+    }
+    
+    .comparison-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 45px rgba(26, 39, 68, 0.12);
+      border-color: rgba(201, 168, 76, 0.3);
+    }
+    
+    .comparison-title {
+      color: #1A2744;
+      font-size: 1.5rem;
+      margin: 1.5rem 0 1rem;
+      text-align: center;
+    }
+    
+    .comparison-text {
+      font-size: 1rem;
+      color: #4A5568;
+      text-align: center;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+    
+    .svg-comparison {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .svg-comparison svg {
+      width: 90px;
+      height: 90px;
+      transition: transform 0.3s ease;
+    }
+    
+    /* Botões de Escolha do Leitor */
+    .interaction-box {
+      margin-top: auto;
+      text-align: center;
+    }
+
+    .interaction-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #C9A84C;
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+    }
+
+    .choice-buttons {
+      display: flex;
+      gap: 0.8rem;
+      justify-content: center;
+    }
+
+    .btn-choice {
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      color: #1A2744;
+      padding: 0.6rem 1.2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Lato', sans-serif;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .btn-choice:hover {
+      border-color: #C9A84C;
+      background: #FAF7F0;
+      transform: translateY(-2px);
+    }
+
+    .feedback-message {
+      display: none;
+      font-size: 0.95rem;
+      color: #2F855A;
+      font-weight: 600;
+      animation: fadeIn 0.4s ease forwards;
+      background: rgba(72, 187, 120, 0.1);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      margin-top: 0.5rem;
+    }
+
+    /* ===== CONTATO & FORMULÁRIO ===== */
+    .page-section {
+      display: none;
+      padding: 5rem 0;
+      min-height: 75vh;
+    }
+    
+    .page-section.active {
+      display: block;
+      animation: fadeIn 0.6s ease;
+    }
+    
+    form {
+      max-width: 650px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 3rem;
+      border-radius: 24px;
+      box-shadow: 0 15px 45px rgba(26, 39, 68, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(15px);
+    }
+    
+    label {
+      display: block;
+      margin: 1.5rem 0 0.5rem;
+      font-weight: 600;
+      color: #1A2744;
+      font-size: 0.95rem;
+    }
+    
+    input, textarea {
+      width: 100%;
+      padding: 1rem 1.2rem;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: #FFFFFF;
+    }
+    
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #C9A84C;
+      box-shadow: 0 0 0 4px rgba(201, 168, 76, 0.15);
+    }
+    
+    .btn-enviar {
+      background: linear-gradient(135deg, #C9A84C, #B8963C);
+      color: #FFFFFF;
+      border: none;
+      padding: 1.1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-top: 2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      box-shadow: 0 5px 20px rgba(201, 168, 76, 0.3);
+    }
+    
+    .btn-enviar:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(201, 168, 76, 0.5);
+    }
+    
+    /* ===== QUEM SOMOS (A EQUIPE) ===== */
+    .about-box {
+      background: rgba(255, 255, 255, 0.5);
+      padding: 3rem;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      margin-bottom: 4rem;
+    }
+
+    .about-text {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      font-size: 1.2rem;
+      line-height: 1.9;
+      color: #334155;
+    }
+    
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+    }
+    
+    .value-card {
+      background: rgba(255, 255, 255, 0.7);
+      padding: 2.5rem 2rem;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(26, 39, 68, 0.04);
+      border: 1px solid rgba(201, 168, 76, 0.15);
+    }
+    
+    .value-title {
+      color: #C9A84C;
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+    }
+    
+    .value-desc {
+      font-size: 1rem;
+      color: #4A5568;
+    }
+    
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0F1B33;
+      color: #E2E8F0;
+      padding: 4rem 0 3rem;
+      margin-top: 5rem;
+    }
+    
+    .footer-content {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .footer-motto {
+      font-style: italic;
+      color: #C9A84C;
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+    
+    .copyright {
+      opacity: 0.6;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-content container">
+      <h1 class="logo">Alta Escolha</h1>
+      <p class="slogan">Cada escolha é uma semente. Cultive a sua com intenção.</p>
+      
+      <nav>
+        <ul class="nav-list" id="nav-list">
+          <li><a class="nav-link active" data-page="home">As Escolhas</a></li>
+          <li><a class="nav-link" data-page="quem-somos">Quem Somos</a></li>
+          <li><a class="nav-link" data-page="contato">Contate a Equipe</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="page-section active">
+    <section class="container">
+      <h2 class="secao-titulo">Qual é o seu Caminho?</h2>
+      <p class="secao-subtitulo">Clique na sua escolha abaixo e envie suas reflexões para nossa equipe.</p>
+      
+      <div class="comparisons-grid">
+        
+        <article class="comparison-card" data-topic="Lugar Pequeno vs Lugar Grande">
+          <div class="svg-comparison">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="#EAD9BB"/><path d="M35 65 L50 45 L65 65 Z" fill="#1A2744"/></svg>
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="#1A2744"/><rect x="35" y="35" width="30" height="40" fill="#C9A84C"/></svg>
+          </div>
+          <h3 class="comparison-title">Lugar Pequeno vs. Lugar Grande</h3>
+          <p class="comparison-text">O aconchego das vilas conhecidas ou a energia infinita de um horizonte urbano sem fim? Onde o seu ritmo interno pulsa melhor?</p>
+          
+          <div class="interaction-box">
+            <p class="interaction-title">Mande sua escolha</p>
+            <div class="choice-buttons">
+              <button class="btn-choice" onclick="registrarEscolha(this, 'Lugar Pequeno')">Lugar Pequeno</button>
+              <button class="btn-choice" onclick="registrarEscolha(this, 'Lugar Grande')">Lugar Grande</button>
+            </div>
+            <div class="feedback-message">Sua escolha foi anotada! Conte mais para a equipe no formulário de contato.</div>
+          </div>
+        </article>
+        
+        <article class="comparison-card" data-topic="Casa vs Apartamento">
+          <div class="svg-comparison">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="#EAD9BB"/><rect x="35" y="45" width="30" height="25" fill="#1A2744"/><polygon points="30,45 50,30 70,45" fill="#C9A84C"/></svg>
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="#1A2744"/><rect x="40" y="25" width="20" height="50" fill="#EAD9BB"/></svg>
+          </div>
+          <h3 class="comparison-title">Casa vs. Apartamento</h3>
+          <p class="comparison-text">Raízes fincadas no quintal e liberdade horizontal, ou a praticidade e a vista segura das alturas de um apartamento?</p>
+          
+          <div class="interaction-box">
+            <p class="interaction-title">Mande sua escolha</p>
+            <div class="choice-buttons">
+              <button class="btn-choice" onclick="registrarEscolha(this, 'Casa')">Casa</button>
+              <button class="btn-choice" onclick="registrarEscolha(this, 'Apartamento')">Apartamento</button>
+            </div>
+            <div class="feedback-message">Sua escolha foi anotada! Conte mais para a equipe no formulário de contato.</div>
+          </div>
+        </article>
+        
+        <article class="comparison-card" data-topic="Home Office vs Escritório">
+          <div class="svg-comparison">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="#EAD9BB"/><rect x="30" y="40" width="40" height="25" fill="#1A2744" rx="2"/></svg>
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="40" fill="#1A2744"/><path d="M30 70 L45 35 L55 35 L70 70 Z" fill="#C9A84C"/></svg>
+          </div>
+          <h3 class="comparison-title">Home Office vs. Escritório</h3>
+          <p class="comparison-text">A flexibilidade e o silêncio do próprio lar ou a atmosfera focada e colaborativa de um ambiente corporativo?</p>
+          
+          <div class="interaction-box">
+            <p class="interaction-title">Mande sua escolha</p>
+            <div class="choice-buttons">
+              <button class="btn-choice" onclick="registrarEscolha(this, 'Home Office')">Home Office</button>
+              <button class="btn-choice" onclick="registrarEscolha(this, 'Escritório')">Escritório</button>
+            </div>
+            <div class="feedback-message">Sua escolha foi anotada! Conte mais para a equipe no formulário de contato.</div>
+          </div>
+        </article>
+        
+      </div>
+    </section>
+  </main>
+
+  <section id="quem-somos" class="page-section container">
+    <h2 class="secao-titulo">Quem Somos</h2>
+    <p class="secao-subtitulo">A mente por trás da curadoria de reflexões.</p>
+    
+    <div class="about-box">
+      <p class="about-text">
+        O <strong>Alta Escolha</strong> nasceu da vontade de criar um espaço para ponderar os rumos da vida moderna. Acreditamos que o diálogo entre autor, leitor e equipe fortalece nossas decisões diárias, transformando meras opções em caminhos de sabedoria consciente.
+      </p>
+    </div>
+    
+    <div class="values-grid">
+      <div class="value-card">
+        <h3 class="value-title">Intencionalidade</h3>
+        <p class="value-desc">Incentivar escolhas baseadas no propósito, e não no piloto automático.</p>
+      </div>
+      <div class="value-card">
+        <h3 class="value-title">Interação</h3>
+        <p class="value-desc">Ouvir o leitor para construir pontes de conhecimento mútuo.</p>
+      </div>
+      <div class="value-card">
+        <h3 class="value-title">Profissionalismo</h3>
+        <p class="value-desc">Oferecer conteúdos provocativos com bom gosto e curadoria impecável.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="page-section container">
+    <h2 class="secao-titulo">Conecte-se Conosco</h2>
+    <p class="secao-subtitulo">Compartilhe o porquê de suas decisões com a nossa equipe.</p>
+    
+    <form action="https://formspree.io/f/seu-id-aqui" method="POST" id="contact-form">
+      <label for="nome">Seu Nome</label>
+      <input type="text" id="nome" name="nome" placeholder="Como quer ser chamado?" required>
+      
+      <label for="email">Seu E-mail</label>
+      <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+      
+      <label for="mensagem">Suas Reflexões & Escolhas</label>
+      <textarea id="mensagem" name="mensagem" rows="6" placeholder="Escolheu alguma opção acima? Conte-nos os seus motivos..." required></textarea>
+      
+      <button type="submit" class="btn-enviar">Enviar para a Equipe</button>
+    </form>
+  </section>
+
+  <footer>
+    <div class="footer-content container">
+      <p class="footer-motto">Alta Escolha — Reflexões que Transformam</p>
+      <p class="copyright">&copy; 2026 Alta Escolha. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Navegação SPA Dinâmica
+    const links = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('.page-section');
+
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        const targetPage = link.getAttribute('data-page');
+        
+        // Remove active de todos
+        links.forEach(l => l.classList.remove('active'));
+        sections.forEach(s => s.classList.remove('active'));
+        
+        // Ativa o correto
+        link.classList.add('active');
+        document.getElementById(targetPage).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // 2. Interação de Votação (Votar e Mandar para a Equipe)
+    function registrarEscolha(botao, escolhaRealizada) {
+      const card = botao.closest('.comparison-card');
+      const topico = card.getAttribute('data-topic');
+      
+      // Esconde os botões e mostra feedback visual sutil e polido
+      const buttonsBox = card.querySelector('.choice-buttons');
+      const feedback = card.querySelector('.feedback-message');
+      
+      buttonsBox.style.display = 'none';
+      feedback.style.display = 'block';
+      
+      // Interação inteligente: Escreve automaticamente no formulário de contato do leitor
+      const campoMensagem = document.getElementById('mensagem');
+      const textoPreExistente = campoMensagem.value;
+      
+      const novaMensagem = `[Escolha do Leitor] No tópico "${topico}", eu escolho: "${escolhaRealizada}".\nMinhas razões adicionais são: `;
+      campoMensagem.value = novaMensagem + textoPreExistente;
+      
+      // Redireciona visualmente o usuário com um aviso elegante após 1.5 segundos
+      setTimeout(() => {
+        // Altera para a página de contato para finalizar o envio
+        links.forEach(l => l.classList.remove('active'));
+        sections.forEach(s => s.classList.remove('active'));
+        
+        document.querySelector('[data-page="contato"]').classList.add('active');
+        document.getElementById('contato').classList.add('active');
+        
+        // Foca no campo para ele digitar os motivos dele
+        campoMensagem.focus();
+      }, 1500);
+    }
+
+    // 3. Efeito de surgimento gradual (Scroll Animation)
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.section, .comparison-card').forEach(el => {
+      el.classList.add('visible'); // Mantém visível por ser SPA
+    });
+  </script>
+</body>
+</html>
